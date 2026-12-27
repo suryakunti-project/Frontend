@@ -1,9 +1,10 @@
-export function getCafePhotoUrl(id, width = 1200, quality = 85) {
+export function getCafePhotoUrl(id, width = 1200, quality = 80) {
   if (!id) return getCafeFallbackSvg('Cafe')
   if (id.startsWith('http://') || id.startsWith('https://') || id.startsWith('data:')) {
     return id
   }
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=${quality}`
+  const safeQ = Math.min(Math.max(Number(quality) || 78, 60), 82)
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=${safeQ}`
 }
 
 export function getCafeFallbackSvg(label = 'Cafe Photography', bg = '#2b241d', accent = '#d4b276') {

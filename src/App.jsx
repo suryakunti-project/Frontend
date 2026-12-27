@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { motion, MotionConfig } from 'framer-motion'
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronDown, Code2,
   Gem, Lightbulb, Menu, Monitor, Rocket, Send, Sparkles, Video,
@@ -143,7 +143,7 @@ function Navbar() {
 }
 
 function Hero() {
-  const previewSets = getHeroPreviewSets()
+  const previewSets = useMemo(() => getHeroPreviewSets(), [])
   const [setIdx, setSetIdx] = useState(0)
   const activeCards = previewSets[setIdx % previewSets.length] || []
 
@@ -172,7 +172,16 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: .08 + i * .09, duration: .48 }}
         >
-          {card.img && <img src={card.img} alt={`${card.categoryName} preview`} />}
+          {card.img && (
+            <img
+              src={card.img}
+              alt={`${card.categoryName} preview`}
+              width="208"
+              height="121"
+              loading={i < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          )}
           <div className="preview-shade" />
           <div className="preview-brand">{card.brand}</div>
           <strong><span>{card.categoryName}</span></strong>
@@ -222,13 +231,13 @@ function Categories() {
 }
 
 function Featured() {
-  const featured = getFeaturedShowcaseCards()
+  const featured = useMemo(() => getFeaturedShowcaseCards(), [])
   return <section className="section featured-section" id="work"><SectionTitle title="Featured Designs" subtitle="Dynamically pulled from live WebStudio categories" action="View All Designs" href="#categories" />
     <div className="featured-grid">{featured.map((item, i) => {
       const Icon = item.icon
       return (
         <motion.a href={item.route} key={item.id} className={`feature-card ${item.tone}`} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={{ delay: i * .07 }} whileHover={{ y: -5, scale: 1.01 }}>
-          {item.img && <img src={item.img} alt={`${item.category} website design`} loading="lazy" />}
+          {item.img && <img src={item.img} alt={`${item.category} website design`} width="220" height="122" loading="lazy" decoding="async" />}
           <div className="feature-overlay"/>
           <div className="feature-content">
             <span className="mini-brand">{item.brand} · {item.designCount} designs</span>
@@ -259,8 +268,18 @@ function Footer() { return <footer className="footer"><div className="footer-mai
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '')
   const MatchedShowcase = routeComponents[path]
-  if (MatchedShowcase) return <Suspense fallback={<CategoryLoader />}><MatchedShowcase /></Suspense>
-  return <><Navbar/><main><Hero/><Categories/><Featured/><AboutProcess/><CTA/></main><Footer/></>
+  if (MatchedShowcase) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <Suspense fallback={<CategoryLoader />}><MatchedShowcase /></Suspense>
+      </MotionConfig>
+    )
+  }
+  return (
+    <MotionConfig reducedMotion="user">
+      <Navbar/><main><Hero/><Categories/><Featured/><AboutProcess/><CTA/></main><Footer/>
+    </MotionConfig>
+  )
 }
 
 

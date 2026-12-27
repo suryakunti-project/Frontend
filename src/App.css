@@ -33,3 +33,9 @@
   .nav-dd-menu{position:static;transform:none;width:100%;max-width:none;margin:6px 0 8px;box-shadow:none}
   .nav-dd-grid{grid-template-columns:1fr}
 }
+
+/* Technical Mobile Speed & CLS Safeguards (Zero Visual Change) */
+html,body{overflow-x:clip}
+.categories-section,.featured-section,.info-row{content-visibility:auto;contain-intrinsic-size:0 360px}
+.preview{will-change:transform}
+.nav-dd-menu{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
