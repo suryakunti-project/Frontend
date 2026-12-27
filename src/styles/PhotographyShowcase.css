@@ -1,0 +1,55 @@
+/* WebStudio Photography Website Design Portfolio Page (php-*) */
+.php-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 86% 0%, #eae5da 0%, transparent 45rem), #f8f7f4;
+  color: #151412;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.php-page * { box-sizing: border-box; }
+.php-page :is(a, button):focus-visible { outline: 2px solid #9a7428; outline-offset: 2px; }
+
+.php-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(21, 20, 18, 0.1); }
+.php-back, .php-footer a { display: inline-flex; align-items: center; gap: 8px; color: #5c574d; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.php-back:hover, .php-footer a:hover { color: #151412; }
+.php-mark { display: inline-flex; align-items: center; gap: 9px; color: #151412; text-decoration: none; font-weight: 800; font-size: 15px; }
+.php-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #151412, #9a7428); background-clip: text; color: transparent; }
+.php-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #9a7428; font-weight: 600; }
+
+.php-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(21, 20, 18, 0.1); }
+.php-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #9a7428; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.php-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(44px, 6vw, 76px); line-height: 0.99; letter-spacing: -0.02em; margin: 18px 0 16px; }
+.php-hero h1 em { color: #9a7428; font-style: italic; font-weight: 600; }
+.php-hero-copy p { max-width: 650px; color: #5c574d; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.php-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #e1dcd1; box-shadow: 0 10px 28px rgba(21, 20, 18, 0.05); }
+.php-hero-stats strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1; color: #9a7428; }
+.php-hero-stats span { display: block; font-size: 10px; color: #635d53; margin-top: 4px; font-weight: 600; }
+.php-hero-stats i { width: 1px; height: 36px; background: #e1dcd1; }
+
+.php-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.php-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.php-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #9a7428; }
+.php-head h2 { margin: 8px 0 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 3vw, 38px); font-weight: 700; }
+
+.php-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.php-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #d7d1c5; background: #fff; color: #464139; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.php-filters button:hover { border-color: #9a7428; color: #151412; }
+.php-filters button.is-active { background: #151412; color: #f8f7f4; border-color: #151412; }
+
+.php-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.php-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(21, 20, 18, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.php-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #635d53; }
+
+@media (max-width: 1080px) {
+  .php-grid { grid-template-columns: 1fr; }
+  .php-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .php-page { padding: 0 14px; }
+  .php-note { display: none; }
+  .php-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .php-footer { flex-direction: column; align-items: flex-start; }
+}

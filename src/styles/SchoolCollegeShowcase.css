@@ -1,0 +1,55 @@
+/* WebStudio School & College Website Design Portfolio Page (edp-*) */
+.edp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 86% 0%, #dce7f7 0%, transparent 46rem), #f7f8fb;
+  color: #121c2b;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.edp-page * { box-sizing: border-box; }
+.edp-page :is(a, button):focus-visible { outline: 2px solid #1e3a8a; outline-offset: 2px; }
+
+.edp-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(18, 28, 43, 0.1); }
+.edp-back, .edp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #4c5c72; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.edp-back:hover, .edp-footer a:hover { color: #121c2b; }
+.edp-mark { display: inline-flex; align-items: center; gap: 9px; color: #121c2b; text-decoration: none; font-weight: 800; font-size: 15px; }
+.edp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #121c2b, #1e3a8a); background-clip: text; color: transparent; }
+.edp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #1e3a8a; font-weight: 600; }
+
+.edp-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(18, 28, 43, 0.1); }
+.edp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #1e3a8a; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.edp-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(44px, 6vw, 76px); line-height: 0.99; letter-spacing: -0.025em; margin: 18px 0 16px; }
+.edp-hero h1 em { color: #1e3a8a; font-style: italic; font-weight: 600; }
+.edp-hero-copy p { max-width: 650px; color: #4c5c72; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.edp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #d5dfed; box-shadow: 0 10px 28px rgba(18, 28, 43, 0.06); }
+.edp-hero-stats strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1; color: #1e3a8a; }
+.edp-hero-stats span { display: block; font-size: 10px; color: #56667c; margin-top: 4px; font-weight: 600; }
+.edp-hero-stats i { width: 1px; height: 36px; background: #d5dfed; }
+
+.edp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.edp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.edp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #1e3a8a; }
+.edp-head h2 { margin: 8px 0 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 3vw, 38px); font-weight: 700; }
+
+.edp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.edp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #ccd6e4; background: #fff; color: #39485e; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.edp-filters button:hover { border-color: #1e3a8a; color: #121c2b; }
+.edp-filters button.is-active { background: #121c2b; color: #f7f8fb; border-color: #121c2b; }
+
+.edp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.edp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(18, 28, 43, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.edp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #56667c; }
+
+@media (max-width: 1080px) {
+  .edp-grid { grid-template-columns: 1fr; }
+  .edp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .edp-page { padding: 0 14px; }
+  .edp-note { display: none; }
+  .edp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .edp-footer { flex-direction: column; align-items: flex-start; }
+}

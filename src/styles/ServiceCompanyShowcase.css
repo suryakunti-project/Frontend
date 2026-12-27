@@ -1,0 +1,55 @@
+/* WebStudio Service Company Website Design Portfolio Page */
+.scp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #dce8f5 0%, transparent 44rem), #f6f8fb;
+  color: #131b26;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.scp-page * { box-sizing: border-box; }
+.scp-page :is(a, button):focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
+.scp-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(19, 27, 38, 0.1); }
+.scp-back, .scp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #516175; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.scp-back:hover, .scp-footer a:hover { color: #131b26; }
+.scp-mark { display: inline-flex; align-items: center; gap: 9px; color: #131b26; text-decoration: none; font-weight: 800; font-size: 15px; }
+.scp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #131b26, #1d4ed8); background-clip: text; color: transparent; }
+.scp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #1d4ed8; font-weight: 600; }
+
+.scp-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(19, 27, 38, 0.1); }
+.scp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #1d4ed8; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.scp-hero h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 78px); line-height: 0.99; letter-spacing: -0.04em; margin: 18px 0 16px; }
+.scp-hero h1 em { color: #1d4ed8; font-style: italic; font-weight: 600; }
+.scp-hero-copy p { max-width: 640px; color: #4e5e72; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.scp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #d7e0eb; box-shadow: 0 10px 28px rgba(19, 27, 38, 0.06); }
+.scp-hero-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1; color: #1d4ed8; }
+.scp-hero-stats span { display: block; font-size: 10px; color: #5b6b80; margin-top: 4px; }
+.scp-hero-stats i { width: 1px; height: 36px; background: #d7e0eb; }
+
+.scp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.scp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.scp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #1d4ed8; }
+.scp-head h2 { margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(25px, 3vw, 36px); font-weight: 700; }
+
+.scp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.scp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #cdd7e4; background: #fff; color: #3c4a5e; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.scp-filters button:hover { border-color: #1d4ed8; color: #131b26; }
+.scp-filters button.is-active { background: #131b26; color: #f6f8fb; border-color: #131b26; }
+
+.scp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.scp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(19, 27, 38, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.scp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #5b6b80; }
+
+@media (max-width: 1080px) {
+  .scp-grid { grid-template-columns: 1fr; }
+  .scp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .scp-page { padding: 0 14px; }
+  .scp-note { display: none; }
+  .scp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .scp-footer { flex-direction: column; align-items: flex-start; }
+}

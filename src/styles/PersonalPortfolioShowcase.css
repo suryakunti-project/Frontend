@@ -1,0 +1,55 @@
+/* WebStudio Personal Portfolio Website Design Showcase Page (ppp-*) */
+.ppp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 86% 0%, #e4e7f7 0%, transparent 45rem), #f7f8fb;
+  color: #12151f;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ppp-page * { box-sizing: border-box; }
+.ppp-page :is(a, button):focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+.ppp-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(18, 21, 31, 0.1); }
+.ppp-back, .ppp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #4e5669; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.ppp-back:hover, .ppp-footer a:hover { color: #12151f; }
+.ppp-mark { display: inline-flex; align-items: center; gap: 9px; color: #12151f; text-decoration: none; font-weight: 800; font-size: 15px; }
+.ppp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #12151f, #4f46e5); background-clip: text; color: transparent; }
+.ppp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #4f46e5; font-weight: 600; }
+
+.ppp-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(18, 21, 31, 0.1); }
+.ppp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #4f46e5; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.ppp-hero h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(42px, 6vw, 76px); line-height: 0.99; letter-spacing: -0.035em; margin: 18px 0 16px; }
+.ppp-hero h1 em { color: #4f46e5; font-style: italic; font-weight: 600; }
+.ppp-hero-copy p { max-width: 650px; color: #4e5669; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.ppp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #d9ddea; box-shadow: 0 10px 28px rgba(18, 21, 31, 0.06); }
+.ppp-hero-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1; color: #4f46e5; }
+.ppp-hero-stats span { display: block; font-size: 10px; color: #566078; margin-top: 4px; font-weight: 600; }
+.ppp-hero-stats i { width: 1px; height: 36px; background: #d9ddea; }
+
+.ppp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.ppp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.ppp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #4f46e5; }
+.ppp-head h2 { margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(25px, 3vw, 36px); font-weight: 700; }
+
+.ppp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.ppp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #cdd4e3; background: #fff; color: #394157; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.ppp-filters button:hover { border-color: #4f46e5; color: #12151f; }
+.ppp-filters button.is-active { background: #12151f; color: #f7f8fb; border-color: #12151f; }
+
+.ppp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.ppp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(18, 21, 31, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.ppp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #566078; }
+
+@media (max-width: 1080px) {
+  .ppp-grid { grid-template-columns: 1fr; }
+  .ppp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .ppp-page { padding: 0 14px; }
+  .ppp-note { display: none; }
+  .ppp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .ppp-footer { flex-direction: column; align-items: flex-start; }
+}

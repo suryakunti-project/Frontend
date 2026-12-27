@@ -1,0 +1,55 @@
+/* WebStudio Nursery & Plant Store Website Design Showcase Page (npp-*) */
+.npp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 86% 0%, #dcefe0 0%, transparent 46rem), #f6faf6;
+  color: #152419;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.npp-page * { box-sizing: border-box; }
+.npp-page :is(a, button):focus-visible { outline: 2px solid #166534; outline-offset: 2px; }
+
+.npp-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(21, 36, 25, 0.1); }
+.npp-back, .npp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #46614d; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.npp-back:hover, .npp-footer a:hover { color: #152419; }
+.npp-mark { display: inline-flex; align-items: center; gap: 9px; color: #152419; text-decoration: none; font-weight: 800; font-size: 15px; }
+.npp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #152419, #166534); background-clip: text; color: transparent; }
+.npp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #166534; font-weight: 600; }
+
+.npp-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(21, 36, 25, 0.1); }
+.npp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #166534; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.npp-hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(44px, 6vw, 76px); line-height: 0.99; letter-spacing: -0.025em; margin: 18px 0 16px; }
+.npp-hero h1 em { color: #166534; font-style: italic; font-weight: 600; }
+.npp-hero-copy p { max-width: 650px; color: #46614d; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.npp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #cce0d1; box-shadow: 0 10px 28px rgba(21, 36, 25, 0.06); }
+.npp-hero-stats strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 1; color: #166534; }
+.npp-hero-stats span { display: block; font-size: 10px; color: #4c6653; margin-top: 4px; font-weight: 600; }
+.npp-hero-stats i { width: 1px; height: 36px; background: #cce0d1; }
+
+.npp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.npp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.npp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #166534; }
+.npp-head h2 { margin: 8px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(26px, 3vw, 38px); font-weight: 700; }
+
+.npp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.npp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #c4dac9; background: #fff; color: #364d3c; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.npp-filters button:hover { border-color: #166534; color: #152419; }
+.npp-filters button.is-active { background: #152419; color: #f6faf6; border-color: #152419; }
+
+.npp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.npp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(21, 36, 25, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.npp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #4c6653; }
+
+@media (max-width: 1080px) {
+  .npp-grid { grid-template-columns: 1fr; }
+  .npp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .npp-page { padding: 0 14px; }
+  .npp-note { display: none; }
+  .npp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .npp-footer { flex-direction: column; align-items: flex-start; }
+}
