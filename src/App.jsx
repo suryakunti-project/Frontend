@@ -25,6 +25,7 @@ const RealEstateShowcase   = lazy(() => import('./components/RealEstateShowcase.
 const InteriorDesignShowcase = lazy(() => import('./components/InteriorDesignShowcase.jsx'))
 const DigitalAgencyShowcase  = lazy(() => import('./components/DigitalAgencyShowcase.jsx'))
 const MarbleTilesShowcase    = lazy(() => import('./components/MarbleTilesShowcase.jsx'))
+const AutomobileShowcase     = lazy(() => import('./components/AutomobileShowcase.jsx'))
 
 // Minimal loading state shown while a category chunk is fetched.
 // Matches the app's dark background so there is no flash.
@@ -53,7 +54,7 @@ const categories = [
   ['Interior Design', Lightbulb, 'yellow', '/interior-design'],
   ['Digital Agency', WandSparkles, 'pink', '/digital-agency'],
   ['Marble & Tiles', Layers, 'yellow', '/marble-tiles'],
-  ['Automobile', CarFront, 'pink', null],
+  ['Automobile', CarFront, 'pink', '/automobile'],
   ['Construction', HardHat, 'yellow', null],
   ['Service Company', Settings, 'blue', null],
   ['School & College', GraduationCap, 'green', null],
@@ -114,7 +115,7 @@ function Hero() {
 function SectionTitle({ title, subtitle, action, href }) { return <div className="section-title"><div><h2>{title}</h2><p>{subtitle}</p></div>{action && <a className="outline-button" href={href}>{action}<ArrowRight size={14} /></a>}</div> }
 
 function Categories() {
-  return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="14 categories live now — more launching soon" action="View All Categories" href="#categories" />
+  return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="15 categories live now — more launching soon" action="View All Categories" href="#categories" />
     <div className="category-grid">{categories.map(([name, Icon, color, route], i) => {
       const isLive = Boolean(route)
       return isLive
@@ -159,6 +160,7 @@ export default function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/interior-design') return <Suspense fallback={<CategoryLoader />}><InteriorDesignShowcase /></Suspense>
   if (window.location.pathname.replace(/\/$/, '') === '/digital-agency') return <Suspense fallback={<CategoryLoader />}><DigitalAgencyShowcase /></Suspense>
   if (window.location.pathname.replace(/\/$/, '') === '/marble-tiles') return <Suspense fallback={<CategoryLoader />}><MarbleTilesShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/automobile') return <Suspense fallback={<CategoryLoader />}><AutomobileShowcase /></Suspense>
   return <><Navbar/><main><Hero/><Categories/><Featured/><AboutProcess/><CTA/></main><Footer/></>
 }
 

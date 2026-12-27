@@ -1,0 +1,55 @@
+/* WebStudio Automobile Website Design Portfolio Page */
+.amp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #242636 0%, transparent 44rem), #0d0e14;
+  color: #f2f3f7;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.amp-page * { box-sizing: border-box; }
+.amp-page :is(a, button):focus-visible { outline: 2px solid #e11d48; outline-offset: 2px; }
+
+.amp-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.amp-back, .amp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #aeb3c4; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.amp-back:hover, .amp-footer a:hover { color: #fff; }
+.amp-mark { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; }
+.amp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #fff, #e11d48); background-clip: text; color: transparent; }
+.amp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #fb7185; font-weight: 600; }
+
+.amp-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.amp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #fb7185; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.amp-hero h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 78px); line-height: 0.99; letter-spacing: -0.04em; margin: 18px 0 16px; color: #fff; }
+.amp-hero h1 em { color: #e11d48; font-style: italic; font-weight: 600; }
+.amp-hero-copy p { max-width: 640px; color: #b4b9c9; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.amp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #161822; border: 1px solid #282c3d; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+.amp-hero-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1; color: #fb7185; }
+.amp-hero-stats span { display: block; font-size: 10px; color: #9ea4b8; margin-top: 4px; }
+.amp-hero-stats i { width: 1px; height: 36px; background: #282c3d; }
+
+.amp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.amp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.amp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #fb7185; }
+.amp-head h2 { margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(25px, 3vw, 36px); font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+
+.amp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.amp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #2b3042; background: #161822; color: #c7cbda; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.amp-filters button:hover { border-color: #e11d48; color: #fff; }
+.amp-filters button.is-active { background: #e11d48; color: #fff; border-color: #e11d48; }
+
+.amp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.amp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.amp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #9ea4b8; }
+
+@media (max-width: 1080px) {
+  .amp-grid { grid-template-columns: 1fr; }
+  .amp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .amp-page { padding: 0 14px; }
+  .amp-note { display: none; }
+  .amp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .amp-footer { flex-direction: column; align-items: flex-start; }
+}
